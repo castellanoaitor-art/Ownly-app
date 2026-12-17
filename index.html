@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Ownly" />
-  <title>Ownly — Pasaporte Digital + LensFix IA</title>
+  <title>Ownly — Pasaporte Digital, Mercado y LensFix IA</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +55,7 @@
           </div>
           <div class="text-left">
             <span class="font-extrabold text-lg tracking-tight block leading-none">Ownly</span>
-            <span class="text-[10px] font-semibold text-slate-400 tracking-widest uppercase">Pasaporte + LensFix</span>
+            <span class="text-[10px] font-semibold text-slate-400 tracking-widest uppercase">Pasaporte + Mercado</span>
           </div>
         </button>
 
@@ -74,6 +74,10 @@
         <nav class="space-y-1.5">
           <button onclick="navigate('home')" id="nav-desk-home" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all">
             <i data-lucide="layout-grid" class="w-4 h-4"></i><span>Mi Inventario</span>
+          </button>
+          <button onclick="navigate('market')" id="nav-desk-market" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all">
+            <span class="flex items-center gap-3"><i data-lucide="store" class="w-4 h-4"></i><span>Mercado Ownly</span></span>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">P2P</span>
           </button>
           <button onclick="navigate('lensfix')" id="nav-desk-lensfix" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all">
             <span class="flex items-center gap-3"><i data-lucide="scan-eye" class="w-4 h-4"></i><span>LensFix IA</span></span>
@@ -142,12 +146,12 @@
   </div>
 
   <!-- NAVEGACIÓN INFERIOR (MÓVIL) -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 grid grid-cols-5 gap-1">
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5 grid grid-cols-5 gap-0.5">
     <button onclick="navigate('home')" id="nav-mob-home" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
-      <i data-lucide="layout-grid" class="w-5 h-5 mb-0.5"></i><span>Objetos</span>
+      <i data-lucide="layout-grid" class="w-4 h-4 mb-0.5"></i><span>Objetos</span>
     </button>
-    <button onclick="navigate('lensfix')" id="nav-mob-lensfix" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
-      <i data-lucide="scan-eye" class="w-5 h-5 mb-0.5"></i><span>LensFix</span>
+    <button onclick="navigate('market')" id="nav-mob-market" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
+      <i data-lucide="store" class="w-4 h-4 mb-0.5"></i><span>Mercado</span>
     </button>
     <button onclick="navigate('add')" id="nav-mob-add" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
       <div class="w-9 h-9 -mt-4 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/30">
@@ -155,11 +159,11 @@
       </div>
       <span class="mt-0.5">Añadir</span>
     </button>
-    <button onclick="navigate('alerts')" id="nav-mob-alerts" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
-      <i data-lucide="bell" class="w-5 h-5 mb-0.5"></i><span>Alertas</span>
+    <button onclick="navigate('lensfix')" id="nav-mob-lensfix" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
+      <i data-lucide="scan-eye" class="w-4 h-4 mb-0.5"></i><span>LensFix</span>
     </button>
     <button onclick="navigate('settings')" id="nav-mob-settings" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold">
-      <i data-lucide="settings" class="w-5 h-5 mb-0.5"></i><span>Ajustes</span>
+      <i data-lucide="settings" class="w-4 h-4 mb-0.5"></i><span>Ajustes</span>
     </button>
   </nav>
 
@@ -189,12 +193,11 @@
     };
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'ownly-prod-v1';
-    const LOCAL_KEY = 'ownly_app_local_v4';
+    const LOCAL_KEY = 'ownly_app_local_v5';
 
     let app = null, auth = null, db = null, currentUser = null;
     let deferredInstallPrompt = null;
-    let unsubItems = null, unsubHousehold = null, unsubPolicies = null, unsubSettings = null;
-    let hasAttemptedInitialSeed = false;
+    let unsubItems = null, unsubHousehold = null, unsubPolicies = null, unsubSettings = null, unsubMarket = null;
 
     const CATEGORIES = {
       'Electrónica': { icon: 'smartphone', color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-500/15', depRate: 0.22, chartColor: '#4F46E5' },
@@ -354,45 +357,8 @@
       return { task: cfg.task, everyDays: cfg.everyDays, nextDateStr: next.toISOString().split('T')[0], daysUntil, isDue: daysUntil <= 10 };
     }
 
-    function getDefaultItems() {
-      return [
-        {
-          id: 'item-iphone16', name: 'iPhone 16 Pro 256GB', brandModel: 'Apple A18 Pro · Titanio Natural', category: 'Electrónica',
-          store: 'Apple Store', price: 1219, purchaseDate: daysAgo(18), warrantyMonths: 36, returnDays: 30, serialNumber: 'DNQ8X29PL4',
-          space: 'Personal', status: 'Activo', notes: 'Comprado con funda MagSafe. Caja guardada en el armario.',
-          repairs: [], lastMaintenanceDate: daysAgo(18)
-        },
-        {
-          id: 'item-lavadora', name: 'Lavadora Bosch Serie 6 9kg', brandModel: 'Bosch WGG244Z0ES 1400rpm', category: 'Hogar',
-          store: 'MediaMarkt', price: 589, purchaseDate: daysAgo(290), warrantyMonths: 36, returnDays: 30, serialNumber: 'BSH-9KG-4410',
-          space: 'Hogar Compartido', status: 'Activo', notes: 'Instalada en cocina. Garantía extendida 3 años.',
-          repairs: [{ date: daysAgo(40), title: 'Limpieza filtro desagüe (Error E18)', saved: 95, source: 'LensFix IA' }],
-          lastMaintenanceDate: daysAgo(105)
-        },
-        {
-          id: 'item-cafetera', name: 'Cafetera De\'Longhi Magnifica S', brandModel: 'ECAM22.110.B Automática', category: 'Hogar',
-          store: 'Amazon', price: 329, purchaseDate: daysAgo(140), warrantyMonths: 36, returnDays: 30, serialNumber: 'DLG-22110-774',
-          space: 'Hogar Compartido', status: 'Activo', notes: 'Usar siempre agua filtrada.',
-          repairs: [], lastMaintenanceDate: daysAgo(95)
-        },
-        {
-          id: 'item-patinete', name: 'Patinete Xiaomi 4 Pro', brandModel: 'Xiaomi Electric Scooter 4 Pro', category: 'Movilidad',
-          store: 'El Corte Inglés', price: 699, purchaseDate: daysAgo(410), warrantyMonths: 36, returnDays: 15, serialNumber: 'XM4P-99021A',
-          space: 'Personal', status: 'Activo', notes: 'Incluye cargador original y candado en U.',
-          loan: { person: 'Carlos M.', dueDate: daysAgo(-3) },
-          repairs: [], lastMaintenanceDate: daysAgo(50)
-        },
-        {
-          id: 'item-sony', name: 'Auriculares Sony WH-1000XM5', brandModel: 'Sony ANC Bluetooth · Negro', category: 'Electrónica',
-          store: 'PcComponentes', price: 349, purchaseDate: daysAgo(520), warrantyMonths: 24, returnDays: 30, serialNumber: 'SNY-XM5-00291',
-          space: 'Personal', status: 'Vendido', soldPrice: 235, notes: 'Vendidos con Pasaporte QR verificado.',
-          repairs: [], lastMaintenanceDate: daysAgo(200)
-        }
-      ];
-    }
-
     // =========================================================================
-    // 2. ESTADO GLOBAL
+    // 2. ESTADO GLOBAL (SIEMPRE EMPIEZA DE CERO)
     // =========================================================================
     const state = {
       view: 'home',
@@ -401,19 +367,23 @@
       editingItemId: null,
       addTab: 'scan',
       search: '',
+      marketSearch: '',
+      marketCategory: 'Todas',
+      marketSort: 'recent',
       filterSpace: 'Todos',
       filterCategory: 'Todas',
       items: [],
       personalItems: [],
       householdItems: [],
+      marketListings: [],
       policies: [],
       cloudMode: 'connecting',
       settings: {
         theme: 'light',
         privacyMode: false,
-        ownerName: 'Mi Bóveda Ownly',
+        ownerName: 'Usuario Ownly',
         householdCode: '',
-        demoCleared: false
+        demoCleared: true
       },
       lensfix: {
         selectedItemId: '',
@@ -442,15 +412,12 @@
         const raw = localStorage.getItem(LOCAL_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state.items = Array.isArray(parsed.items) ? parsed.items : getDefaultItems();
+          state.items = Array.isArray(parsed.items) ? parsed.items : [];
+          state.marketListings = Array.isArray(parsed.marketListings) ? parsed.marketListings : [];
           state.policies = Array.isArray(parsed.policies) ? parsed.policies : [];
           state.settings = { ...state.settings, ...(parsed.settings || {}) };
-        } else {
-          state.items = getDefaultItems();
         }
-      } catch {
-        state.items = getDefaultItems();
-      }
+      } catch {}
       applyTheme();
     }
 
@@ -458,6 +425,7 @@
       try {
         localStorage.setItem(LOCAL_KEY, JSON.stringify({
           items: state.items,
+          marketListings: state.marketListings,
           policies: state.policies,
           settings: state.settings
         }));
@@ -496,6 +464,7 @@
       if (unsubHousehold) { unsubHousehold(); unsubHousehold = null; }
       if (unsubPolicies) { unsubPolicies(); unsubPolicies = null; }
       if (unsubSettings) { unsubSettings(); unsubSettings = null; }
+      if (unsubMarket) { unsubMarket(); unsubMarket = null; }
     }
 
     function fallbackToLocal() {
@@ -518,7 +487,6 @@
         onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           if (!user) return;
-          // Sonda rápida de conectividad y permisos antes de abrir listeners
           try {
             const probeRef = doc(db, 'artifacts', appId, 'users', user.uid, 'settings', 'prefs');
             await Promise.race([
@@ -548,15 +516,9 @@
       if (!db) return;
 
       const itemsCol = collection(db, 'artifacts', appId, 'users', uid, 'items');
-      unsubItems = onSnapshot(itemsCol, async (snap) => {
+      unsubItems = onSnapshot(itemsCol, (snap) => {
         const list = [];
         snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-        if (list.length === 0 && !state.settings.demoCleared && !hasAttemptedInitialSeed) {
-          hasAttemptedInitialSeed = true;
-          const seed = getDefaultItems();
-          for (const it of seed) await saveItemToCloud(it);
-          return;
-        }
         state.personalItems = list;
         mergeAllItems();
       }, () => fallbackToLocal());
@@ -574,7 +536,7 @@
       unsubSettings = onSnapshot(setRef, (snap) => {
         if (snap.exists()) {
           const prevCode = state.settings.householdCode;
-          state.settings = { ...state.settings, ...snap.data() };
+          state.settings = { ...state.settings, ...snap.data(), demoCleared: true };
           applyTheme();
           if (state.settings.householdCode !== prevCode) subscribeHousehold();
           render();
@@ -582,12 +544,14 @@
       }, () => {});
 
       subscribeHousehold();
+      subscribeMarket();
     }
 
     function subscribeHousehold() {
       if (unsubHousehold) { unsubHousehold(); unsubHousehold = null; }
       const code = (state.settings.householdCode || '').trim().toUpperCase();
       if (!db || !code) { state.householdItems = []; mergeAllItems(); return; }
+
       const hhCol = collection(db, 'artifacts', appId, 'public', 'data', 'household_items');
       unsubHousehold = onSnapshot(hhCol, (snap) => {
         const list = [];
@@ -600,20 +564,57 @@
       }, () => {});
     }
 
+    function subscribeMarket() {
+      if (unsubMarket) { unsubMarket(); unsubMarket = null; }
+      if (!db) return;
+      const mCol = collection(db, 'artifacts', appId, 'public', 'data', 'market_listings');
+      unsubMarket = onSnapshot(mCol, (snap) => {
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        state.marketListings = list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+        saveLocalState();
+        if (state.view === 'market') render();
+      }, () => {});
+    }
+
     async function saveItemToCloud(item) {
       const clean = JSON.parse(JSON.stringify(item));
       const idx = state.items.findIndex(i => i.id === clean.id);
       if (idx >= 0) state.items[idx] = clean; else state.items.unshift(clean);
       saveLocalState();
+
       if (db && currentUser && state.cloudMode === 'cloud') {
         try {
-          const code = (state.settings.householdCode || '').trim().toUpperCase();
-          if (clean.space === 'Hogar Compartido' && code) {
-            clean.householdCode = code;
+          if (clean.space === 'Hogar Compartido' && state.settings.householdCode) {
+            clean.householdCode = state.settings.householdCode.trim().toUpperCase();
             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'household_items', clean.id), clean);
           } else {
             await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'items', clean.id), clean);
           }
+        } catch {}
+      }
+      render();
+    }
+
+    async function publishToMarket(listing) {
+      const clean = JSON.parse(JSON.stringify(listing));
+      const idx = state.marketListings.findIndex(m => m.id === clean.id);
+      if (idx >= 0) state.marketListings[idx] = clean; else state.marketListings.unshift(clean);
+      saveLocalState();
+      if (db && currentUser && state.cloudMode === 'cloud') {
+        try {
+          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'market_listings', clean.id), clean);
+        } catch {}
+      }
+      render();
+    }
+
+    async function removeFromMarket(listingId) {
+      state.marketListings = state.marketListings.filter(m => m.id !== listingId);
+      saveLocalState();
+      if (db && currentUser && state.cloudMode === 'cloud') {
+        try {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'market_listings', listingId));
         } catch {}
       }
       render();
@@ -804,7 +805,7 @@
     }
 
     function updateNavHighlights() {
-      const views = ['home', 'lensfix', 'add', 'alerts', 'settings'];
+      const views = ['home', 'market', 'lensfix', 'add', 'alerts', 'settings'];
       views.forEach(v => {
         const active = state.view === v || (state.view === 'detail' && v === 'home');
         const d = document.getElementById(`nav-desk-${v}`);
@@ -842,6 +843,7 @@
 
       if (state.view === 'home') root.innerHTML = renderHomeView();
       else if (state.view === 'detail') root.innerHTML = renderDetailView();
+      else if (state.view === 'market') root.innerHTML = renderMarketView();
       else if (state.view === 'lensfix') root.innerHTML = renderLensFixView();
       else if (state.view === 'add') root.innerHTML = renderAddView();
       else if (state.view === 'alerts') root.innerHTML = renderAlertsView();
@@ -873,15 +875,14 @@
 
       return `
         <div class="space-y-5 view-enter">
-          <!-- Cabecera -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Mi Inventario</h1>
               <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pasaporte digital, garantías activas y cuidados preventivos.</p>
             </div>
             <div class="flex items-center gap-2">
-              <button onclick="navigate('lensfix')" class="px-3.5 py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-emerald-100 transition-colors">
-                <i data-lucide="scan-eye" class="w-4 h-4"></i> LensFix IA
+              <button onclick="navigate('market')" class="px-3.5 py-2.5 rounded-2xl bg-violet-50 dark:bg-violet-500/15 text-violet-700 dark:text-violet-300 text-xs font-bold inline-flex items-center gap-1.5 hover:bg-violet-100 transition-colors">
+                <i data-lucide="store" class="w-4 h-4"></i> Mercado
               </button>
               <button onclick="navigate('add')" class="px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-md shadow-indigo-500/25 transition-colors">
                 <i data-lucide="plus" class="w-4 h-4"></i> Nuevo Objeto
@@ -889,7 +890,6 @@
             </div>
           </div>
 
-          <!-- KPIs -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
               <span class="text-[11px] font-bold uppercase text-slate-400">Patrimonio Activo</span>
@@ -913,7 +913,6 @@
             </div>
           </div>
 
-          <!-- Sub-pestañas -->
           <div class="inline-flex bg-slate-200/70 dark:bg-slate-800 p-1 rounded-2xl gap-1">
             ${[
               { id: 'objects', label: 'Objetos', icon: 'package' },
@@ -927,7 +926,6 @@
           </div>
 
           ${state.homeTab === 'objects' ? `
-            <!-- Buscador y Filtros -->
             <div class="flex flex-col sm:flex-row gap-2.5">
               <div class="relative flex-1">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -942,12 +940,12 @@
               </select>
             </div>
 
-            <!-- Grid de Objetos -->
             ${filtered.length === 0 ? `
               <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-3xl p-10 text-center space-y-3">
-                <i data-lucide="inbox" class="w-10 h-10 text-slate-300 mx-auto"></i>
-                <p class="font-bold text-slate-600 dark:text-slate-300">No hay objetos que coincidan</p>
-                <button onclick="navigate('add')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Añadir primer objeto</button>
+                <i data-lucide="package-plus" class="w-10 h-10 text-indigo-400 mx-auto"></i>
+                <p class="font-bold text-slate-700 dark:text-slate-200">${state.items.length === 0 ? 'Tu inventario está vacío y listo para empezar' : 'No hay objetos que coincidan con el filtro'}</p>
+                <p class="text-xs text-slate-400 max-w-md mx-auto">${state.items.length === 0 ? 'Añade tus compras escaneando un ticket, pegando un correo o rellenando la ficha en segundos.' : 'Prueba a limpiar los filtros o el buscador.'}</p>
+                <button onclick="navigate('add')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">Añadir mi primer objeto</button>
               </div>
             ` : `
               <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -957,40 +955,41 @@
                   const curVal = getCurrentValue(item);
                   const isSold = item.status === 'Vendido';
                   return `
-                    <div onclick="navigate('detail', '${item.id}')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 rounded-3xl p-4 space-y-3.5 transition-all hover:shadow-lg hover:shadow-indigo-500/5">
-                      <div class="flex items-start justify-between gap-3">
+                    <div onclick="navigate('detail', '${item.id}')" class="cursor-pointer group bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 rounded-3xl p-4 transition-all flex flex-col justify-between gap-3">
+                      <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-3 min-w-0">
                           <div class="w-11 h-11 rounded-2xl ${cat.bg} ${cat.color} flex items-center justify-center shrink-0">
                             <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
                           </div>
                           <div class="min-w-0">
-                            <h3 class="font-extrabold text-sm truncate">${escapeHtml(item.name)}</h3>
-                            <p class="text-xs text-slate-400 truncate">${escapeHtml(item.store || 'Sin tienda')} · ${formatDateES(item.purchaseDate)}</p>
+                            <h3 class="font-extrabold text-sm truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(item.name)}</h3>
+                            <p class="text-xs text-slate-400 truncate">${escapeHtml(item.brandModel || item.store || item.category)}</p>
                           </div>
                         </div>
-                        <span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full ${isSold ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' : w.isActive ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}">
-                          ${isSold ? 'Vendido' : w.isActive ? `Garantía ${Math.ceil(w.daysLeft / 30)}m` : 'Sin garantía'}
-                        </span>
-                      </div>
-
-                      <div class="flex items-end justify-between">
-                        <div>
-                          <span class="text-[10px] font-bold uppercase text-slate-400">${isSold ? 'Precio de venta' : 'Valor estimado hoy'}</span>
-                          <p class="text-lg font-extrabold">${formatEUR(isSold ? item.soldPrice : curVal)}</p>
-                        </div>
-                        <div class="text-right">
-                          <span class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500">${escapeHtml(item.space || 'Personal')}</span>
-                          ${item.loan?.person ? `<span class="block mt-1 text-[10px] font-bold text-amber-600">Prestado a ${escapeHtml(item.loan.person)}</span>` : ''}
-                        </div>
+                        ${isSold
+                          ? `<span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">Vendido</span>`
+                          : w.isActive
+                            ? `<span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full ${w.isExpiringSoon ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'}">${w.daysLeft}d garantía</span>`
+                            : `<span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 dark:bg-slate-800">Sin garantía</span>`
+                        }
                       </div>
 
                       ${!isSold ? `
-                        <div class="space-y-1">
-                          <div class="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full rounded-full ${w.isExpiringSoon ? 'bg-amber-500' : w.isActive ? 'bg-indigo-600' : 'bg-slate-400'}" style="width:${w.progressPct}%"></div>
+                        <div>
+                          <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                            <span>Cobertura transcurrida</span>
+                            <span>${w.progressPct}%</span>
+                          </div>
+                          <div class="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full ${w.isActive ? 'bg-indigo-600' : 'bg-slate-400'}" style="width:${w.progressPct}%"></div>
                           </div>
                         </div>
                       ` : ''}
+
+                      <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                        <span class="text-slate-400">${escapeHtml(item.space || 'Personal')} · ${formatDateES(item.purchaseDate)}</span>
+                        <span class="font-extrabold">${isSold ? `Vend. ${formatEUR(item.soldPrice)}` : `${formatEUR(curVal)} <span class="text-[11px] font-normal text-slate-400">/ ${formatEUR(item.price)}</span>`}</span>
+                      </div>
                     </div>
                   `;
                 }).join('')}
@@ -998,45 +997,153 @@
             `}
           ` : state.homeTab === 'analytics' ? `
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
-                <h2 class="font-extrabold text-base">Patrimonio por Categoría</h2>
-                <div class="h-64 flex items-center justify-center">
-                  <canvas id="category-chart"></canvas>
-                </div>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5">
+                <h2 class="font-extrabold text-sm mb-3">Valor actual por categoría</h2>
+                <div class="h-64"><canvas id="category-chart"></canvas></div>
               </div>
-              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
-                <h2 class="font-extrabold text-base">Salud Financiera del Hogar</h2>
-                <div class="space-y-3 text-sm">
-                  <div class="flex justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
-                    <span class="text-slate-500">Retención media de valor</span>
-                    <span class="font-extrabold">${totalBought > 0 ? Math.round((totalCurrent / totalBought) * 100) : 0}%</span>
-                  </div>
-                  <div class="flex justify-between p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10">
-                    <span class="text-emerald-700 dark:text-emerald-300">Ahorro total con LensFix IA</span>
-                    <span class="font-extrabold text-emerald-700 dark:text-emerald-300">${formatEUR(totalSaved)}</span>
-                  </div>
-                  <div class="flex justify-between p-3 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10">
-                    <span class="text-indigo-700 dark:text-indigo-300">Objetos asegurables en PDF</span>
-                    <span class="font-extrabold text-indigo-700 dark:text-indigo-300">${activeItems.length}</span>
-                  </div>
-                </div>
-                <button onclick="exportInsurancePDF()" class="w-full py-3 rounded-2xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold">Descargar Informe Patrimonial PDF</button>
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
+                <h2 class="font-extrabold text-sm">Resumen de patrimonio</h2>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 flex justify-between text-xs"><span>Valor de compra (activos)</span><strong>${formatEUR(totalBought)}</strong></div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 flex justify-between text-xs"><span>Valor estimado hoy</span><strong class="text-indigo-600">${formatEUR(totalCurrent)}</strong></div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 flex justify-between text-xs"><span>Ahorro acumulado con LensFix IA</span><strong class="text-emerald-600">${formatEUR(totalSaved)}</strong></div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 flex justify-between text-xs"><span>Recuperado en reventa</span><strong class="text-violet-600">${formatEUR(totalSold)}</strong></div>
               </div>
             </div>
           ` : `
             <div class="space-y-3">
-              ${dueCares.length === 0 ? `<p class="text-sm text-slate-400">No hay mantenimientos pendientes.</p>` : dueCares.map(({ item, care }) => `
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              ${dueCares.length === 0 ? `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 text-center text-xs text-slate-400">Añade objetos de Hogar, Movilidad, Electrónica o Deporte para programar cuidados preventivos.</div>` : dueCares.map(({ item, care }) => `
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${care.isDue ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'}">
-                      ${care.daysUntil <= 0 ? 'Pendiente ahora' : `En ${care.daysUntil} días`}
-                    </span>
-                    <h3 class="font-extrabold text-sm mt-1">${escapeHtml(item.name)}</h3>
-                    <p class="text-xs text-slate-500">${escapeHtml(care.task)} · Cada ${care.everyDays} días</p>
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${care.isDue ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${care.isDue ? 'Toca revisión' : `En ${care.daysUntil} días`}</span>
+                    <h3 class="font-extrabold text-sm mt-1">${escapeHtml(item.name)} — ${escapeHtml(care.task)}</h3>
+                    <p class="text-xs text-slate-400">Próxima fecha estimada: ${formatDateES(care.nextDateStr)}</p>
                   </div>
-                  <button onclick="markMaintenanceDone('${item.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0">Marcar hecho</button>
+                  <button onclick="markMaintenanceDone('${item.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0">Marcar realizado</button>
                 </div>
               `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderMarketView() {
+      const q = (state.marketSearch || '').toLowerCase();
+      const allActive = state.marketListings.filter(m => m.status !== 'Vendido');
+      let list = allActive.filter(m => {
+        const matchQ = !q || (m.name || '').toLowerCase().includes(q) || (m.brandModel || '').toLowerCase().includes(q) || (m.sellerName || '').toLowerCase().includes(q);
+        const matchCat = state.marketCategory === 'Todas' || m.category === state.marketCategory;
+        return matchQ && matchCat;
+      });
+
+      if (state.marketSort === 'price_asc') list = [...list].sort((a, b) => (Number(a.askPrice) || 0) - (Number(b.askPrice) || 0));
+      else if (state.marketSort === 'price_desc') list = [...list].sort((a, b) => (Number(b.askPrice) || 0) - (Number(a.askPrice) || 0));
+
+      const prices = list.map(m => Number(m.askPrice) || 0).filter(n => n > 0);
+      const avgPrice = prices.length ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) : 0;
+      const minPrice = prices.length ? Math.min(...prices) : 0;
+      const myListingsCount = allActive.filter(m => m.sellerUid && currentUser && m.sellerUid === currentUser.uid).length;
+
+      return `
+        <div class="space-y-5 view-enter">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Mercado Ownly</h1>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Pon tus objetos a la venta con pasaporte verificado y compara precios en la web.</p>
+            </div>
+            <button onclick="openPublishMarketModal()" class="px-4 py-2.5 rounded-2xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-md shadow-violet-500/25">
+              <i data-lucide="tag" class="w-4 h-4"></i> Poner artículo a la venta
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
+              <span class="text-[11px] font-bold uppercase text-slate-400">Artículos en venta</span>
+              <p class="text-2xl font-extrabold mt-1">${list.length} <span class="text-xs font-semibold text-slate-400">(${myListingsCount} tuyos)</span></p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
+              <span class="text-[11px] font-bold uppercase text-slate-400">Precio medio comparable</span>
+              <p class="text-2xl font-extrabold mt-1 text-violet-600 dark:text-violet-400">${prices.length ? formatEUR(avgPrice, false) : '—'}</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4">
+              <span class="text-[11px] font-bold uppercase text-slate-400">Mejor oferta filtrada</span>
+              <p class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">${prices.length ? formatEUR(minPrice, false) : '—'}</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" value="${escapeHtml(state.marketSearch)}" oninput="setMarketSearch(this.value)" placeholder="Comparar producto o modelo en el mercado..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            </div>
+            <select onchange="setMarketCategory(this.value)" class="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+              <option value="Todas">Todas las categorías</option>
+              ${Object.keys(CATEGORIES).map(c => `<option value="${c}" ${state.marketCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+            <select onchange="setMarketSort(this.value)" class="px-3.5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">
+              <option value="recent" ${state.marketSort === 'recent' ? 'selected' : ''}>Más recientes</option>
+              <option value="price_asc" ${state.marketSort === 'price_asc' ? 'selected' : ''}>Precio: menor a mayor</option>
+              <option value="price_desc" ${state.marketSort === 'price_desc' ? 'selected' : ''}>Precio: mayor a menor</option>
+            </select>
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-3xl p-10 text-center space-y-3">
+              <i data-lucide="store" class="w-10 h-10 text-violet-400 mx-auto"></i>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Aún no hay artículos publicados con este filtro</p>
+              <p class="text-xs text-slate-400 max-w-md mx-auto">Sé el primero en publicar un objeto de tu inventario o crea un anuncio directo para que otros usuarios puedan compararlo.</p>
+              <button onclick="openPublishMarketModal()" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">Publicar artículo ahora</button>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              ${list.map(m => {
+                const cat = CATEGORIES[m.category] || CATEGORIES['Otros'];
+                const ask = Number(m.askPrice) || 0;
+                const diffVsAvg = avgPrice > 0 ? Math.round(((ask - avgPrice) / avgPrice) * 100) : 0;
+                const isMine = currentUser && m.sellerUid === currentUser.uid;
+                return `
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-11 h-11 rounded-2xl ${cat.bg} ${cat.color} flex items-center justify-center shrink-0">
+                            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+                          </div>
+                          <div class="min-w-0">
+                            <h3 class="font-extrabold text-sm truncate">${escapeHtml(m.name)}</h3>
+                            <p class="text-xs text-slate-400 truncate">${escapeHtml(m.brandModel || m.category)} · ${escapeHtml(m.condition || 'Buen estado')}</p>
+                          </div>
+                        </div>
+                        <span class="shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full ${isMine ? 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'}">
+                          ${isMine ? 'Tu anuncio' : 'Verificado'}
+                        </span>
+                      </div>
+
+                      <div class="flex items-end justify-between">
+                        <div>
+                          <span class="text-[10px] font-bold uppercase text-slate-400">Precio venta</span>
+                          <p class="text-xl font-extrabold text-violet-600 dark:text-violet-400">${formatEUR(ask, false)}</p>
+                        </div>
+                        ${prices.length > 1 ? `
+                          <span class="text-[11px] font-bold px-2.5 py-1 rounded-xl ${diffVsAvg <= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300' : 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'}">
+                            ${diffVsAvg <= 0 ? `${Math.abs(diffVsAvg)}% bajo media` : `${diffVsAvg}% sobre media`}
+                          </span>
+                        ` : ''}
+                      </div>
+
+                      ${m.notes ? `<p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(m.notes)}</p>` : ''}
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                      <span class="text-[11px] text-slate-400 truncate">Vendedor: <strong>${escapeHtml(m.sellerName || 'Usuario Ownly')}</strong></span>
+                      <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openMarketDetailModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Comparar / Ver</button>
+                        ${isMine ? `<button onclick="removeFromMarket('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 text-xs font-bold">Retirar</button>` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           `}
         </div>
@@ -1079,7 +1186,6 @@
               </div>
             </div>
 
-            <!-- Acciones Rápidas -->
             <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
               <button onclick="navigate('lensfix', '${item.id}')" class="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex flex-col items-center gap-1.5">
                 <i data-lucide="scan-eye" class="w-4 h-4"></i> LensFix IA
@@ -1101,7 +1207,6 @@
               </button>
             </div>
 
-            <!-- Datos + Gráfica -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 pt-2">
               <div class="space-y-3">
                 <h2 class="font-extrabold text-sm">Cobertura y Trazabilidad</h2>
@@ -1166,7 +1271,6 @@
             </div>
           ` : ''}
 
-          <!-- Selector de Demos + Subir Foto Real -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 space-y-3">
             <div class="flex flex-wrap gap-2">
               ${Object.values(LENSFIX_DEMOS).map(d => `
@@ -1183,7 +1287,6 @@
             </div>
           </div>
 
-          <!-- Panel Interactivo Visual + Pasos -->
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-4 space-y-3">
               <div class="relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-100 dark:bg-slate-800">
@@ -1295,7 +1398,6 @@
             </div>
           ` : ''}
 
-          <!-- Formulario -->
           <form onsubmit="handleSaveItem(event)" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label class="text-[11px] font-bold text-slate-400">Nombre del producto *</label><input required id="f-name" value="${escapeHtml(f.name)}" class="mt-1 w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm" /></div>
@@ -1356,7 +1458,6 @@
             `).join('')}
           </div>
 
-          <!-- Micro-seguros -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div>
@@ -1385,7 +1486,6 @@
             <p class="text-xs text-slate-500">Cuenta en la nube, Hogar Compartido, verificador de pasaportes y exportación.</p>
           </div>
 
-          <!-- Cuenta y Nube -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -1405,7 +1505,6 @@
             </div>
           </div>
 
-          <!-- Hogar Compartido -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
             <h2 class="font-extrabold text-sm">Hogar Compartido en Tiempo Real</h2>
             <p class="text-xs text-slate-400">Usa el mismo código en dos móviles para sincronizar automáticamente todos los objetos marcados como <em>Hogar Compartido</em>.</p>
@@ -1416,7 +1515,6 @@
             </div>
           </div>
 
-          <!-- Verificador QR -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
             <h2 class="font-extrabold text-sm">Verificador de Pasaportes QR</h2>
             <div class="flex gap-2">
@@ -1425,7 +1523,6 @@
             </div>
           </div>
 
-          <!-- Backup y Reset -->
           <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 space-y-3">
             <h2 class="font-extrabold text-sm">Exportación y Datos</h2>
             <div class="flex flex-wrap gap-2">
@@ -1434,7 +1531,7 @@
               <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
                 Importar JSON <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
               </label>
-              <button onclick="clearDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold">Empezar de cero (limpiar demo)</button>
+              <button onclick="clearDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold">Vaciar inventario</button>
             </div>
           </div>
         </div>
@@ -1486,6 +1583,9 @@
     // =========================================================================
     window.setHomeTab = t => { state.homeTab = t; render(); };
     window.setSearch = v => { state.search = v; render(); };
+    window.setMarketSearch = v => { state.marketSearch = v; render(); };
+    window.setMarketCategory = v => { state.marketCategory = v; render(); };
+    window.setMarketSort = v => { state.marketSort = v; render(); };
     window.setFilterSpace = v => { state.filterSpace = v; render(); };
     window.setFilterCategory = v => { state.filterCategory = v; render(); };
     window.setAddTab = t => { state.addTab = t; render(); };
@@ -1555,7 +1655,6 @@
       navigate('home');
     };
 
-    // --- Entrada Mágica IA y Demos ---
     window.simulateReceiptScan = () => {
       const sample = DEMO_SCANS[Math.floor(Math.random() * DEMO_SCANS.length)];
       state.draftForm = { ...state.draftForm, ...sample };
@@ -1619,7 +1718,6 @@
       } catch (err) { showToast(err.message, 'error'); }
     };
 
-    // --- LensFix IA ---
     window.setLensFixItem = id => { state.lensfix.selectedItemId = id; render(); };
     window.selectLensFixDemo = id => { state.lensfix.activeDemo = id; state.lensfix.customResult = null; state.lensfix.customImage = null; state.lensfix.activePin = 1; render(); };
     window.selectLensFixPin = n => { state.lensfix.activePin = n; render(); };
@@ -1661,11 +1759,10 @@
       navigate('detail', item.id);
     };
 
-    // --- Modales de Ficha ---
     window.openPassportModal = async (id) => {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
-      const pub = await publishPublicPassport(item);
+      await publishPublicPassport(item);
       const url = `${window.location.origin}${window.location.pathname}#passport=${item.id}`;
       openModal(`
         <div class="space-y-4">
@@ -1735,12 +1832,131 @@
       const ad = `Vendo ${item.name} (${item.brandModel || item.category}) en excelente estado.\n✅ Comprado en ${item.store || 'tienda oficial'} el ${formatDateES(item.purchaseDate)}.\n✅ Incluye Pasaporte Digital Ownly con garantía e historial verificado.\n💶 Precio recomendado: ${val} €`;
       openModal(`
         <div class="space-y-3">
-          <h3 class="font-extrabold text-lg">Anuncio 1-Click (Wallapop / Vinted)</h3>
-          <textarea id="ad-text" rows="6" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs">${escapeHtml(ad)}</textarea>
+          <h3 class="font-extrabold text-lg">Vender en Mercado Ownly o Externos</h3>
+          <button onclick="closeModal(); openPublishMarketModal('${item.id}')" class="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">Publicar en Mercado Ownly ahora</button>
+          <textarea id="ad-text" rows="5" class="w-full p-3 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs">${escapeHtml(ad)}</textarea>
           <div class="flex gap-2">
             <button onclick="navigator.clipboard?.writeText(document.getElementById('ad-text').value); showToast('Anuncio copiado', 'success')" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Copiar texto</button>
-            <button onclick="markAsSold('${item.id}', ${val})" class="flex-1 py-2.5 rounded-xl bg-violet-600 text-white text-xs font-bold">Marcar como vendido</button>
+            <button onclick="markAsSold('${item.id}', ${val})" class="flex-1 py-2.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-bold">Marcar vendido</button>
           </div>
+        </div>
+      `);
+    };
+
+    window.openPublishMarketModal = (preselectedItemId = '') => {
+      const activeItems = state.items.filter(i => i.status !== 'Vendido');
+      const pre = activeItems.find(i => i.id === preselectedItemId);
+      openModal(`
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">Publicar en Mercado Ownly</h3>
+            <button onclick="closeModal()" class="text-slate-400">✕</button>
+          </div>
+          ${activeItems.length ? `
+            <div>
+              <label class="text-[11px] font-bold text-slate-400">Rellenar desde mi inventario (opcional)</label>
+              <select onchange="fillMarketFromInventory(this.value)" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs font-bold">
+                <option value="">-- Seleccionar un objeto mío --</option>
+                ${activeItems.map(i => `<option value="${i.id}" ${pre?.id === i.id ? 'selected' : ''}>${escapeHtml(i.name)} (Est. ${getCurrentValue(i)} €)</option>`).join('')}
+              </select>
+            </div>
+          ` : ''}
+          <input id="m-name" value="${escapeHtml(pre?.name || '')}" placeholder="Nombre del artículo *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="m-brand" value="${escapeHtml(pre?.brandModel || '')}" placeholder="Marca / Modelo" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm" />
+            <select id="m-cat" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm">
+              ${Object.keys(CATEGORIES).map(c => `<option value="${c}" ${(pre?.category || 'Electrónica') === c ? 'selected' : ''}>${c}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="m-price" type="number" step="0.01" value="${pre ? getCurrentValue(pre) : ''}" placeholder="Precio de venta (€) *" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm" />
+            <select id="m-cond" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm">
+              <option>Como nuevo</option>
+              <option selected>Buen estado</option>
+              <option>Uso visible</option>
+            </select>
+          </div>
+          <input id="m-contact" placeholder="Contacto o ciudad (ej. Madrid · Chat Ownly)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm" />
+          <textarea id="m-notes" rows="2" placeholder="Detalles, garantía restante, accesorios incluidos..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-sm">${escapeHtml(pre?.notes || '')}</textarea>
+          <button onclick="submitMarketListing()" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold">Publicar en el Mercado</button>
+        </div>
+      `);
+    };
+
+    window.fillMarketFromInventory = (id) => {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('m-name').value = item.name || '';
+      document.getElementById('m-brand').value = item.brandModel || '';
+      document.getElementById('m-cat').value = item.category || 'Electrónica';
+      document.getElementById('m-price').value = getCurrentValue(item);
+      document.getElementById('m-notes').value = item.notes || '';
+    };
+
+    window.submitMarketListing = async () => {
+      const name = document.getElementById('m-name')?.value?.trim();
+      const askPrice = Number(document.getElementById('m-price')?.value);
+      if (!name || !askPrice || askPrice <= 0) return showToast('Indica el nombre y un precio válido', 'error');
+
+      const listing = {
+        id: 'mkt-' + Date.now(),
+        name,
+        brandModel: document.getElementById('m-brand')?.value?.trim() || '',
+        category: document.getElementById('m-cat')?.value || 'Otros',
+        askPrice,
+        condition: document.getElementById('m-cond')?.value || 'Buen estado',
+        contact: document.getElementById('m-contact')?.value?.trim() || 'Disponible en Mercado Ownly',
+        notes: document.getElementById('m-notes')?.value?.trim() || '',
+        sellerUid: currentUser?.uid || 'anon',
+        sellerName: currentUser && !currentUser.isAnonymous ? (currentUser.displayName || currentUser.email) : 'Usuario Ownly',
+        createdAt: new Date().toISOString(),
+        status: 'Activo'
+      };
+      await publishToMarket(listing);
+      closeModal();
+      showToast('Artículo publicado en Mercado Ownly', 'success');
+      navigate('market');
+    };
+
+    window.openMarketDetailModal = (id) => {
+      const m = state.marketListings.find(x => x.id === id);
+      if (!m) return;
+      const comparables = state.marketListings.filter(x => x.id !== m.id && (x.category === m.category || (x.name || '').toLowerCase().includes((m.name || '').toLowerCase().split(' ')[0])));
+      const avgComp = comparables.length ? Math.round(comparables.reduce((s, x) => s + (Number(x.askPrice) || 0), 0) / comparables.length) : null;
+
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-violet-100 text-violet-700">${escapeHtml(m.category)} · ${escapeHtml(m.condition || 'Buen estado')}</span>
+              <h3 class="text-xl font-extrabold mt-1">${escapeHtml(m.name)}</h3>
+              <p class="text-xs text-slate-400">${escapeHtml(m.brandModel || '')}</p>
+            </div>
+            <button onclick="closeModal()" class="text-slate-400">✕</button>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-violet-50 dark:bg-violet-500/10 flex items-center justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-violet-600 uppercase">Precio pedido</span>
+              <p class="text-2xl font-extrabold text-violet-700 dark:text-violet-300">${formatEUR(m.askPrice, false)}</p>
+            </div>
+            ${avgComp ? `<div class="text-right"><span class="text-[11px] text-slate-400 block">Media similares</span><strong class="text-sm">${formatEUR(avgComp, false)}</strong></div>` : ''}
+          </div>
+
+          ${m.notes ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-3 rounded-2xl">${escapeHtml(m.notes)}</p>` : ''}
+          <p class="text-xs text-slate-400">Vendedor: <strong>${escapeHtml(m.sellerName || 'Usuario Ownly')}</strong> · ${escapeHtml(m.contact || '')}</p>
+
+          ${comparables.length ? `
+            <div class="space-y-1.5">
+              <h4 class="text-xs font-bold uppercase text-slate-400">Comparativa en la web (${comparables.length})</h4>
+              ${comparables.slice(0, 4).map(c => `
+                <div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 text-xs">
+                  <span class="truncate pr-2">${escapeHtml(c.name)} (${escapeHtml(c.condition || '')})</span>
+                  <strong class="text-violet-600 shrink-0">${formatEUR(c.askPrice, false)}</strong>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
       `);
     };
@@ -1827,7 +2043,6 @@
       showToast('Micro-póliza activada', 'success');
     };
 
-    // --- Ajustes, Auth Google, Hogar, Verificador y Exportación ---
     window.handleGoogleLogin = async () => {
       if (!auth) return showToast('Firebase no disponible en este entorno', 'error');
       try {
@@ -1937,7 +2152,6 @@
       navigate('home');
     };
 
-    // --- PWA + Atajos de teclado ---
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
@@ -1969,7 +2183,6 @@
     if (window.location.hash.startsWith('#passport=')) {
       const pid = window.location.hash.replace('#passport=', '');
       setTimeout(() => {
-        const input = document.getElementById('verify-passport-input');
         const local = state.items.find(i => i.id === pid);
         if (local) openPublicBuyerView(pid);
       }, 600);
