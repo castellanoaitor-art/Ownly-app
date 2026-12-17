@@ -194,6 +194,7 @@
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'ownly-prod-v1';
     const LOCAL_KEY = 'ownly_app_local_v5';
+    const CLEANUP_FLAG = 'ownly_clean_start_v5_applied';
 
     let app = null, auth = null, db = null, currentUser = null;
     let deferredInstallPrompt = null;
@@ -409,6 +410,19 @@
     // =========================================================================
     function loadLocalState() {
       try {
+        // Limpieza única de claves antiguas o datos de ejemplo heredados
+        if (!localStorage.getItem(CLEANUP_FLAG)) {
+          Object.keys(localStorage).forEach((key) => {
+            if (key.startsWith('ownly_')) localStorage.removeItem(key);
+          });
+          localStorage.setItem(CLEANUP_FLAG, '1');
+          state.items = [];
+          state.marketListings = [];
+          state.policies = [];
+          applyTheme();
+          return;
+        }
+
         const raw = localStorage.getItem(LOCAL_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
@@ -1389,7 +1403,7 @@
               ` : `
                 <div class="flex gap-2">
                   <input id="barcode-input" type="text" placeholder="Escribe un modelo o EAN (ej. MacBook Air M3, Dyson V15)..." class="flex-1 px-3.5 py-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 text-xs" />
-                  <button onclick="lookupModelAI()" class="px-4 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-bold">Buscar IA</button>
+                  <button onclick="lookupModelAI()" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold">Buscar IA</button>
                 </div>
                 <div class="flex gap-2">
                   ${DEMO_BARCODES.map((b, idx) => `<button onclick="simulateBarcode(${idx})" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">Demo: ${escapeHtml(b.name)}</button>`).join('')}
